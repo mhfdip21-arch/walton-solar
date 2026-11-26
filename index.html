@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e31e24">
+<title>Walton Smart Solar Calculator</title>
+<style>
+:root{--red:#e31e24;--navy:#102b50;--ink:#182230;--muted:#667085;--bg:#f4f6fa;--line:#e5e9f0;--white:#fff;--green:#138a52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink);line-height:1.5}
+header{background:linear-gradient(120deg,#102b50,#174779);color:#fff;padding:22px 16px 30px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;font-size:20px;letter-spacing:.3px}.brand span{color:#ff5559}.tag{font-size:12px;color:#dce8f6;border:1px solid #66809d;padding:5px 9px;border-radius:30px}
+h1{font-size:clamp(25px,5vw,38px);line-height:1.2;margin:25px 0 8px}header p{margin:0;color:#dce8f6;max-width:650px}
+main{padding:22px 0 45px}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 20px #102b5008;margin-bottom:16px}
+h2{font-size:19px;margin:0 0 5px;color:var(--navy)}.sub{font-size:13px;color:var(--muted);margin:0 0 15px}
+.appliance{display:grid;grid-template-columns:1.4fr .8fr .8fr .65fr;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.appliance:last-child{border:0}
+.appliance b{font-size:14px}.appliance small{display:block;color:var(--muted);font-size:11px}
+label{display:block;font-size:12px;color:#475467;margin:0 0 4px}input,select{width:100%;border:1px solid #d5dbe5;border-radius:9px;padding:10px 9px;font:inherit;font-size:14px;background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus{outline:2px solid #e31e2430;border-color:var(--red)}
+button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;font:inherit;cursor:pointer}
+.primary{background:var(--red);color:#fff}.secondary{background:#edf2f8;color:var(--navy)}.outline{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.stat{background:#f5f7fb;border-radius:12px;padding:12px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:23px;color:var(--navy)}
+.result{position:sticky;top:12px;align-self:start}.resultHero{background:linear-gradient(135deg,#102b50,#1b4b78);color:white;border-radius:13px;padding:17px}.resultHero span{font-size:12px;color:#d5e4f3}.resultHero strong{display:block;font-size:32px;margin-top:3px}.resultHero small{color:#d5e4f3}
+.spec{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.spec:last-child{border:0}.spec b{text-align:right;color:var(--navy)}
+.warning{font-size:12px;color:#805400;background:#fff7e5;border:1px solid #f6dfaa;padding:11px;border-radius:10px;margin-top:13px}
+.good{color:var(--green)}.muted{color:var(--muted)}.remove{padding:7px 9px;background:#fff0f0;color:#b42318;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.result{position:static}.appliance{grid-template-columns:1.15fr .8fr .8fr .55fr}.card{padding:14px}.brand{font-size:17px}}
+@media(max-width:430px){.appliance{grid-template-columns:1fr 1fr 1fr}.appliance .name{grid-column:1/-1}.appliance .remove{grid-column:3}.appliance small{display:inline}.fieldgrid{grid-template-columns:1fr}}
+@media print{header{padding:10px}.actions,.no-print,footer{display:none!important}body{background:white}.layout{display:block}.card{box-shadow:none;break-inside:avoid}.result{position:static}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div class="brand">WALTON <span>SMART SOLAR</span></div><div class="tag">SOLAR LOAD CALCULATOR</div></div>
+  <h1>আপনার বাসা বা প্রতিষ্ঠানের জন্য<br>কতটুকু সোলার সিস্টেম প্রয়োজন?</h1>
+  <p>যন্ত্রপাতি নির্বাচন করুন, ব্যবহারের সময় দিন—পেয়ে যান প্রাথমিক সোলার সিস্টেমের ধারণা ও কোটেশন অনুরোধের তথ্য।</p>
+</div></header>
+<main class="wrap">
+<div class="layout">
+<section>
+ <div class="card">
+  <h2>১. আপনার তথ্য</h2><p class="sub">কাস্টমারের তথ্য দিলে কোটেশন প্রিন্টে যুক্ত হবে।</p>
+  <div class="fieldgrid">
+   <div><label>কাস্টমারের নাম</label><input id="customer" placeholder="আপনার নাম"></div>
+   <div><label>মোবাইল নম্বর</label><input id="phone" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+   <div><label>এলাকা / ঠিকানা</label><input id="address" placeholder="গ্রাম, উপজেলা, জেলা"></div>
+   <div><label>ব্যবহারের ধরন</label><select id="usage"><option>বাসাবাড়ি</option><option>দোকান</option><option>অফিস</option><option>অন্যান্য</option></select></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>২. যন্ত্রপাতি নির্বাচন করুন</h2><p class="sub">প্রতিটি যন্ত্রের সংখ্যা ও দৈনিক ব্যবহারের ঘণ্টা লিখুন। Watt মান প্রয়োজন অনুযায়ী পরিবর্তন করতে পারবেন।</p>
+  <div id="appliances"></div>
+  <div class="actions no-print">
+   <button class="secondary" id="addBtn">＋ কাস্টম যন্ত্র যোগ করুন</button>
+   <button class="outline" id="resetBtn">রিসেট</button>
+  </div>
+ </div>
+ <div class="card">
+  <h2>৩. সোলার সিস্টেমের পছন্দ</h2><p class="sub">এগুলো প্রাথমিক হিসাবের অনুমান; প্রকৃত সাইট ও পণ্যের স্পেসিফিকেশন অনুযায়ী সমন্বয় করতে হবে।</p>
+  <div class="fieldgrid">
+   <div><label>কত ঘণ্টা ব্যাকআপ চান?</label><select id="backup"><option value="3">৩ ঘণ্টা</option><option value="5" selected>৫ ঘণ্টা</option><option value="8">৮ ঘণ্টা</option><option value="10">১০ ঘণ্টা</option><option value="12">১২ ঘণ্টা</option></select></div>
+   <div><label>ব্যাটারি ভোল্টেজ</label><select id="voltage"><option value="12">12V</option><option value="24">24V</option><option value="48" selected>48V</option></select></div>
+   <div><label>দৈনিক কার্যকর সূর্যালোক (ঘণ্টা)</label><input id="sun" type="number" min="1" max="8" step=".5" value="4.5"></div>
+   <div><label>সিস্টেম দক্ষতা (%)</label><input id="eff" type="number" min="40" max="95" value="75"></div>
+   <div><label>ব্যাটারির DoD (%)</label><input id="dod" type="number" min="30" max="95" value="80"></div>
+   <div><label>ব্যাটারি দক্ষতা (%)</label><input id="beff" type="number" min="50" max="98" value="90"></div>
+  </div>
+  <div class="actions no-print"><button class="primary" id="calcBtn">সোলার হিসাব করুন</button></div>
+ </div>
+</section>
+<aside class="result">
+ <div class="card">
+  <h2>আপনার প্রাথমিক সোলার রিপোর্ট</h2><p class="sub">যন্ত্রপাতির তথ্য পরিবর্তন করলে হিসাব আপডেট হবে।</p>
+  <div class="resultHero"><span>মোট একসাথে চলা লোড</span><strong id="load">0 W</strong><small id="daily">দৈনিক ব্যবহার: 0 kWh</small></div>
+  <div class="stats">
+   <div class="stat"><span>দৈনিক এনার্জি</span><strong id="energy">0</strong><span>kWh / দিন</span></div>
+   <div class="stat"><span>মাসিক এনার্জি</span><strong id="monthly">0</strong><span>kWh / ৩০ দিন</span></div>
+  </div>
+  <div style="margin-top:16px">
+   <div class="spec"><span>প্রস্তাবিত প্যানেল ক্ষমতা</span><b id="panel">—</b></div>
+   <div class="spec"><span>প্রাথমিক ইনভার্টার সাইজ</span><b id="inverter">—</b></div>
+   <div class="spec"><span>ব্যাটারি ব্যাংক (নামমাত্র)</span><b id="battery">—</b></div>
+   <div class="spec"><span>ব্যাকআপ সেটিং</span><b id="backupOut">৫ ঘণ্টা</b></div>
+  </div>
+  <div class="warning" id="warning">এটি প্রাথমিক আনুমানিক হিসাব। চূড়ান্ত ডিজাইনের আগে Walton-এর নির্দিষ্ট পণ্যের ডেটাশিট, মোটর/ফ্রিজের স্টার্টিং সার্জ, ছায়া, ছাদের জায়গা, তার ও সুরক্ষা ব্যবস্থা যাচাই জরুরি।</div>
+  <div class="actions no-print">
+   <button class="primary" id="printBtn">PDF / প্রিন্ট কোটেশন</button>
+   <button class="secondary" id="waBtn">WhatsApp-এ পাঠান</button>
+  </div>
+  <p class="sub" style="margin-top:12px">পণ্যের মডেল, দাম, ওয়ারেন্টি ও মজুত নিশ্চিত হওয়ার পরই চূড়ান্ত মূল্য দেওয়া হবে।</p>
+ </div>
+ <div class="card"><h2>পরবর্তী ধাপ</h2><p class="sub">আপনার হিসাবটি Walton Plaza-এর সেলস টিমকে পাঠান। আমরা প্রয়োজন অনুযায়ী পণ্য ও সাইট যাচাই করে প্রস্তাব দেব।</p><b style="color:var(--navy)">WALTON PLAZA</b><div class="muted" style="font-size:13px">Model Town, Hajiganj, Chandpur</div></div>
+</aside>
+</div>
+</main>
+<footer>Walton Plaza Solar Consultation Tool · Preliminary estimate only · Final design subject to technical survey</footer>
+<script>
+const WA_NUMBER = "8801XXXXXXXXX"; // এখানে আপনার WhatsApp নম্বর দিন, যেমন 8801XXXXXXXXX
+const defaults = [
+ ["ফ্যান",75,0,5],["LED লাইট",15,0,5],["টিভি",100,0,5],["ফ্রিজ",150,0,8],
+ ["ল্যাপটপ",65,0,5],["কম্পিউটার",200,0,5],["Wi-Fi রাউটার",15,0,24],
+ ["মোবাইল চার্জার",15,0,2],["পানির পাম্প",750,0,1],["এসি",1500,0,5],["ওয়াশিং মেশিন",500,0,1]
+];
+let rows = defaults.map(x=>({name:x[0],w:x[1],q:x[2],h:x[3]}));
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ $("appliances").innerHTML=rows.map((r,i)=>`
+ <div class="appliance">
+  <div class="name"><b>${esc(r.name)}</b><small>Watt / unit</small></div>
+  <div><label>Watt</label><input aria-label="${esc(r.name)} watt" type="number" min="1" value="${r.w}" data-i="${i}" data-k="w"></div>
+  <div><label>সংখ্যা</label><input aria-label="${esc(r.name)} quantity" type="number" min="0" value="${r.q}" data-i="${i}" data-k="q"></div>
+  <div><label>ঘণ্টা/দিন</label><input aria-label="${esc(r.name)} hours" type="number" min="0" max="24" step=".5" value="${r.h}" data-i="${i}" data-k="h"></div>
+  <button class="remove" data-remove="${i}" aria-label="Remove">✕</button>
+ </div>`).join("");
+ $("appliances").querySelectorAll("input").forEach(el=>el.addEventListener("input",e=>{
+  const i=+e.target.dataset.i,k=e.target.dataset.k;rows[i][k]=Math.max(0,Number(e.target.value)||0);calculate();
+ }));
+ $("appliances").querySelectorAll("[data-remove]").forEach(el=>el.addEventListener("click",()=>{rows.splice(+el.dataset.remove,1);render();calculate();}));
+ calculate();
+}
+function n(v,d=0){return Number.isFinite(v)?v.toFixed(d):"0";}
+function calculate(){
+ const load=rows.reduce((s,r)=>s+r.w*r.q,0);
+ const energy=rows.reduce((s,r)=>s+r.w*r.q*r.h,0);
+ const backup=+$("backup").value,voltage=+$("voltage").value;
+ const sun=Math.max(1,+$("sun").value||4.5),eff=Math.min(0.95,Math.max(.4,(+$("eff").value||75)/100));
+ const dod=Math.min(.95,Math.max(.3,(+$("dod").value||80)/100));
+ const beff=Math.min(.98,Math.max(.5,(+$("beff").value||90)/100));
+ const panelW=energy/(sun*eff);
+ // Battery energy estimate uses connected load as a conservative full-load assumption.
+ const batteryWh=(load*backup)/(dod*beff);
+ const ah=batteryWh/voltage;
+ const inverterW=load*1.25;
+ const inverterVA=inverterW/.8;
+ $("load").textContent=n(load)+" W";$("daily").textContent="দৈনিক ব্যবহার: "+n(energy/1000,2)+" kWh";
+ $("energy").textContent=n(energy/1000,2);$("monthly").textContent=n(energy*30/1000,1);
+ $("panel").textContent=n(panelW)+" W (প্রায়)";
+ $("inverter").textContent=n(inverterVA)+" VA / "+n(inverterW)+" W";
+ $("battery").textContent=n(ah)+" Ah @ "+voltage+"V ("+n(batteryWh/1000,2)+" kWh)";
+ $("backupOut").textContent=backup+" ঘণ্টা";
+ const warnings=[];
+ if(load===0)warnings.push("প্রথমে অন্তত একটি যন্ত্রের সংখ্যা দিন।");
+ if(rows.some(r=>r.w*r.q>0 && r.h>24))warnings.push("ব্যবহারের ঘণ্টা ২৪-এর বেশি হতে পারে না।");
+ if(rows.some(r=>/ফ্রিজ|পাম্প|এসি/i.test(r.name)&&r.q>0))warnings.push("ফ্রিজ/পাম্প/এসি-র স্টার্টিং সার্জ অনুযায়ী ইনভার্টার ও ব্যাটারি যাচাই করতে হবে।");
+ if(load>3000)warnings.push("লোড বেশি—ইনভার্টার, ফেজ ও পেশাদার ডিজাইন যাচাই প্রয়োজন।");
+ $("warning").textContent=(warnings.length?warnings.join(" "):"হিসাবটি প্রাথমিক। বাস্তব পণ্যের ভোল্টেজ, MPPT সীমা, প্যানেল স্ট্রিং, surge capacity ও সাইটের অবস্থা যাচাই করে চূড়ান্ত ডিজাইন করতে হবে।");
+ return {load,energy,panelW,inverterW,inverterVA,batteryWh,ah,backup,voltage};
+}
+function customerSummary(){
+ const c=$("customer").value||"উল্লেখ করা হয়নি",p=$("phone").value||"উল্লেখ করা হয়নি",a=$("address").value||"উল্লেখ করা হয়নি";
+ const x=calculate();
+ const applianceText=rows.filter(r=>r.q>0).map(r=>`- ${r.name}: ${r.q} টি, ${r.w}W, ${r.h} ঘণ্টা/দিন`).join("\n")||"কোনো যন্ত্র নির্বাচন করা হয়নি";
+ return `WALTON SMART SOLAR CALCULATOR\nকাস্টমার: ${c}\nমোবাইল: ${p}\nঠিকানা: ${a}\nব্যবহার: ${$("usage").value}\n\nযন্ত্রপাতি:\n${applianceText}\n\nমোট লোড: ${n(x.load)} W\nদৈনিক এনার্জি: ${n(x.energy/1000,2)} kWh\nব্যাকআপ: ${x.backup} ঘণ্টা\nপ্রস্তাবিত প্যানেল: ${n(x.panelW)} W\nপ্রাথমিক ইনভার্টার: ${n(x.inverterVA)} VA / ${n(x.inverterW)} W\nব্যাটারি ব্যাংক: ${n(x.ah)} Ah @ ${x.voltage}V\n\nনোট: এটি প্রাথমিক আনুমানিক হিসাব; সাইট সার্ভে ও পণ্যের ডেটাশিট যাচাই ছাড়া চূড়ান্ত নয়।`;
+}
+$("addBtn").addEventListener("click",()=>{rows.push({name:"নতুন যন্ত্র",w:100,q:1,h:1});render();});
+$("resetBtn").addEventListener("click",()=>{rows=defaults.map(x=>({name:x[0],w:x[1],q:x[2],h:x[3]}));render();});
+["backup","voltage","sun","eff","dod","beff"].forEach(id=>$(id).addEventListener("input",calculate));
+$("calcBtn").addEventListener("click",()=>{calculate();document.querySelector(".result").scrollIntoView({behavior:"smooth",block:"start"});});
+$("printBtn").addEventListener("click",()=>{calculate();window.print();});
+$("waBtn").addEventListener("click",()=>{
+ if(WA_NUMBER.includes("X")){alert("প্রথমে HTML কোডে WA_NUMBER-এর জায়গায় আপনার WhatsApp নম্বর বসান।");return;}
+ const url="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(customerSummary());
+ window.open(url,"_blank","noopener");
+});
+render();
+</script>
+</body>
+</html>
